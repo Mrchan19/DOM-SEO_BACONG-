@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ===== Part B – SEO: Essential Meta ===== -->
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PC Gaming 101 — Builds, Tips, and Favorite Titles</title>
+  <meta name="description" content="A simple, SEO-friendly page about PC gaming: why it's fun, starter tips, favorite games, and a few interactive DOM tasks for practice." />
+  <link rel="canonical" href="https://example.com/pc-gaming" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="PC Gaming 101 — Builds, Tips, and Favorite Titles" />
+  <meta property="og:description" content="PC gaming basics plus interactive DOM tasks: change content, add list items, toggle theme, and more." />
+  <meta property="og:url" content="https://example.com/pc-gaming" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=1200" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PC Gaming 101 — Builds, Tips, and Favorite Titles" />
+  <meta name="twitter:description" content="SEO-friendly hobby page with DOM practice tasks." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=1200" />
+
+  <!-- Structured Data: Article/WebPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "PC Gaming 101 — Builds, Tips, and Favorite Titles",
+    "url": "https://example.com/pc-gaming",
+    "description": "A simple, SEO-friendly page about PC gaming with interactive DOM tasks.",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://example.com/"},
+        {"@type": "ListItem", "position": 2, "name": "Hobbies", "item": "https://example.com/hobbies"},
+        {"@type": "ListItem", "position": 3, "name": "PC Gaming", "item": "https://example.com/pc-gaming"}
+      ]
+    }
+  }
+  </script>
+
+  <!-- Favicon (placeholder) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🎮</text></svg>"> 
+
+  <!-- Basic styles: accessible contrast, responsive layout -->
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #111827;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --ring: #22d3ee;
+    }
+    .light {
+      --bg: #ffffff;
+      --panel: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --ring: #06b6d4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: var(--bg); color: var(--text); line-height: 1.6;
+    }
+    a { color: var(--accent); }
+    img { max-width: 100%; height: auto; border-radius: 12px; }
+    header, main, footer { display: block; }
+    .container { max-width: 960px; margin: 0 auto; padding: 1.25rem; }
+    header { background: linear-gradient(180deg, rgba(56,189,248,0.15), transparent); border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .brand { display:flex; align-items:center; gap:.75rem; }
+    .brand h1 { font-size: 1.875rem; margin: 0; }
+    nav { margin-top: .75rem; }
+    nav a { margin-right: 1rem; text-decoration: none; }
+    .panel { background: var(--panel); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 1rem; }
+    .grid { display:grid; gap:1rem; grid-template-columns: 1fr; }
+    @media (min-width: 800px) { .grid { grid-template-columns: 2fr 1fr; } }
+    .btn { cursor: pointer; border: 1px solid rgba(255,255,255,0.2); padding:.6rem .9rem; border-radius: 999px; background: transparent; color: var(--text); }
+    .btn:focus { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 1, 1); border: 0; }
+    .muted { color: var(--muted); }
+    .tag { display:inline-block; padding:.1rem .5rem; border:1px solid rgba(255,255,255,.2); border-radius:999px; font-size:.8rem; margin-right:.25rem; }
+    footer { border-top: 1px solid rgba(255,255,255,0.08); margin-top: 2rem; }
+    .kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; padding:.1rem .35rem; border:1px solid rgba(255,255,255,.2); border-radius:6px; }
+  </style>
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+
+  <header>
+    <div class="container">
+      <div class="brand">
+        <img id="heroImg" src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800" alt="Mechanical keyboard and gaming mouse on a desk" width="96" height="96" loading="eager" />
+        <div>
+          <h1 id="pageTitle">PC Gaming 101</h1>
+          <p class="muted">Builds • Optimization • Favorite Games</p>
+        </div>
+      </div>
+      <nav aria-label="Breadcrumb">
+        <ol class="muted" style="padding-left:0; list-style:none; display:flex; gap:.5rem; flex-wrap:wrap;">
+          <li><a href="#">Home</a> ›</li>
+          <li><a href="#hobbies">Hobbies</a> ›</li>
+          <li aria-current="page">PC Gaming</li>
+        </ol>
+      </nav>
+      <div style="margin-top: .75rem; display:flex; gap:.5rem; flex-wrap:wrap;">
+        <button id="themeBtn" class="btn" type="button" aria-pressed="false">Toggle Light/Dark</button>
+        <button id="renameBtn" class="btn" type="button">Rename Heading</button>
+        <button id="addGameBtn" class="btn" type="button">Add Favorite Game</button>
+        <button id="swapImgBtn" class="btn" type="button">Swap Header Image</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container grid">
+    <article class="panel" id="why">
+      <header>
+        <h2>Why I Love PC Gaming</h2>
+      </header>
+      <p>
+        PC gaming is flexible and moddable. You can tailor performance, graphics, and controls to your liking. Plus, a thriving community keeps even older titles alive with patches and mods.
+      </p>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=1200" alt="Person playing a game with a controller in front of a monitor" loading="lazy" width="1200" height="800" />
+        <figcaption class="muted">Tweak settings, unlock frames, and choose your own peripherals.</figcaption>
+      </figure>
+
+      <section aria-labelledby="fav-games">
+        <h3 id="fav-games">Favorite Games</h3>
+        <ul id="gameList">
+          <li data-platform="PC">Elden Ring</li>
+          <li data-platform="PC">Cyberpunk 2077</li>
+          <li data-platform="PC">Valorant</li>
+        </ul>
+        <form id="gameForm" aria-label="Add a game" style="margin-top:.5rem; display:flex; gap:.5rem; flex-wrap:wrap;">
+          <label>
+            <span class="sr-only">Game title</span>
+            <input id="gameInput" name="title" type="text" placeholder="Add a game…" aria-describedby="gameHelp" required />
+          </label>
+          <button class="btn" type="submit">Add</button>
+          <small id="gameHelp" class="muted">Press <kbd class="kbd">Enter</kbd> to add.</small>
+        </form>
+      </section>
+
+      <section aria-labelledby="tips">
+        <h3 id="tips">Starter Tips</h3>
+        <ol>
+          <li>Match your monitor refresh rate with in-game FPS caps.</li>
+          <li>Update GPU drivers regularly.</li>
+          <li>Use in-game <em>DLSS/FSR/XeSS</em> for performance boosts.</li>
+        </ol>
+      </section>
+    </article>
+
+    <aside class="panel" aria-label="Extras">
+  <h2>TI14: Team Nemesis & BOOM Esports</h2>
+  <ul>
+    <li><strong>Team Nemesis:</strong> Currently 0–3 in the group stage but managed a key 2–1 victory against BOOM Esports in the qualifiers.</li>
+    <li><strong>BOOM Esports:</strong> Standing at 0–2 in groups after a tough loss to Team Nemesis.</li>
+    <li><strong>Match Recap:</strong> Their head-to-head went the distance (Best-of-Three, ~3 hrs), with Nemesis coming out on top.</li>
+    <li><strong>Context:</strong> TI14 is happening in Hamburg, Germany (Sept 4–14, 2025), with a $2.39M prize pool and the world’s best teams competing.</li>
+  </ul>
+
+  <div class="panel" style="margin-top:1rem;">
+    <label for="feedback">Who do you think will bounce back at TI14?</label>
+    <textarea id="feedback" rows="4" placeholder="Share your thoughts…" style="width:100%;"></textarea>
+    <div id="charCount" class="muted" aria-live="polite">0 characters</div>
+  </div>
+</aside>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p class="muted">© <span id="year"></span> PC Gaming 101 • <a href="#why">Back to top</a></p>
+    </div>
+  </footer>
+
+  <script defer>
+    (function () {
+      const body = document.body;
+      const pageTitle = document.getElementById('pageTitle');
+      const themeBtn = document.getElementById('themeBtn');
+      const renameBtn = document.getElementById('renameBtn');
+      const addGameBtn = document.getElementById('addGameBtn');
+      const gameList = document.getElementById('gameList');
+      const gameForm = document.getElementById('gameForm');
+      const gameInput = document.getElementById('gameInput');
+      const charCount = document.getElementById('charCount');
+      const feedback = document.getElementById('feedback');
+      const year = document.getElementById('year');
+      const heroImg = document.getElementById('heroImg');
+      const swapImgBtn = document.getElementById('swapImgBtn');
+
+      themeBtn.addEventListener('click', () => {
+        body.classList.toggle('light');
+        const pressed = themeBtn.getAttribute('aria-pressed') === 'true';
+        themeBtn.setAttribute('aria-pressed', String(!pressed));
+      });
+
+      renameBtn.addEventListener('click', () => {
+        const newTitle = prompt('Rename the main heading to:', pageTitle.textContent || 'PC Gaming 101');
+        if (newTitle && newTitle.trim()) {
+          pageTitle.textContent = newTitle.trim();
+          document.title = `${newTitle.trim()} — Builds, Tips, and Favorite Titles`;
+        }
+      });
+
+      function addGame(title) {
+        const li = document.createElement('li');
+        li.dataset.platform = 'PC';
+        li.textContent = title;
+        gameList.appendChild(li);
+      }
+      addGameBtn.addEventListener('click', () => {
+        const sampleTitles = ['Helldivers 2', 'Hades II', 'Baldur\'s Gate 3'];
+        addGame(sampleTitles[Math.floor(Math.random() * sampleTitles.length)]);
+      });
+      gameForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const value = gameInput.value.trim();
+        if (!value) {
+          gameInput.setAttribute('aria-invalid', 'true');
+          gameInput.focus();
+          return;
+        }
+        addGame(value);
+        gameInput.value = '';
+        gameInput.removeAttribute('aria-invalid');
+      });
+
+      function updateCount() {
+        const len = feedback.value.length;
+        charCount.textContent = `${len} character${len === 1 ? '' : 's'}`;
+      }
+      feedback.addEventListener('input', updateCount);
+      updateCount();
+
+      year.textContent = String(new Date().getFullYear());
+
+      let swapped = false;
+      const IMG_A = {
+        src: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800',
+        alt: 'Mechanical keyboard and gaming mouse on a desk'
+      };
+      const IMG_B = {
+        src: 'https://images.unsplash.com/photo-1517602302552-471fe67acf66?w=800',
+        alt: 'RGB-lit gaming PC tower with components visible'
+      };
+      swapImgBtn.addEventListener('click', () => {
+        swapped = !swapped;
+        const img = swapped ? IMG_B : IMG_A;
+        heroImg.src = img.src;
+        heroImg.alt = img.alt;
+      });
+    })();
+  </script>
+</body>
+</html>
